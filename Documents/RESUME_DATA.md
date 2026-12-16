@@ -1,6 +1,6 @@
 # Sadeepa Lakshan - Master Resume Data Reference
 
-> **Auto-generated** on 2026-12-16 12:45:08 UTC by `scripts/update_docs.js`  
+> **Auto-generated** on 2026-12-16 14:37:02 UTC by `scripts/update_docs.js`  
 > Run `npm run docs` to refresh this document.
 
 ---
@@ -17,12 +17,13 @@
 
 ### Programming Languages
   - **JavaScript** — Advanced
+  - **TypeScript** — Proficient
   - **C** — Proficient
-  - **HTML5** — Advanced
-  - **CSS3** — Advanced
 
 ### Web Development Frameworks
   - **React** — Advanced
+  - **HTML5** — Advanced
+  - **CSS3** — Advanced
   - **Node.js** — Proficient
   - **Express.js** — Proficient
 
@@ -32,11 +33,18 @@
   - **Supabase** — Proficient
   - **MongoDB** — Proficient
 
+### Security & Backend
+  - **OAuth 2.0** — Proficient
+  - **JWT** — Proficient
+  - **Role-Based Access Control (RBAC)** — Proficient
+
 ### Tools & Hardware
   - **Git** — Advanced
   - **GitHub** — Advanced
   - **VS Code** — Expert
-  - **Arduino Mega & ESP8266** — Proficient
+  - **Google Antigravity** — Proficient
+  - **OpenCode** — Proficient
+  - **Arduino Mega &amp; ESP8266** — Proficient
 
 ---
 
@@ -50,14 +58,14 @@
 
 ### 2. DriveLens - Unified Google Drive &amp; Local Media Gallery
 - **Category**: mobile
-- **Description**: Zero-backend Android media gallery unifying Google Drive (<code>drive.file</code> + Google Picker) with local and SD card storage. Engineered with Android Keystore AES-256-GCM TokenVault, PBKDF2-HMAC-SHA256 lock, WorkManager backup queues, Media3 Transformer video transcoding, and a SHA-256 verified GitHub Releases updater backed by 93 JVM tests.
-- **Tech Stack**: Kotlin, Jetpack Compose, Material 3, MVVM, Coroutines &amp; Flow, Media3 Transformer, WorkManager, OAuth 2.0 + PKCE, AES-256-GCM, JUnit
+- **Description**: Zero-backend Android media gallery unifying Google Drive (<code>drive.file</code> + Google Picker) with local and SD card storage. Features multi-account management, document compression, rewarded ads &amp; credit management, Android Keystore AES-256-GCM TokenVault, WorkManager backup queues, Media3 Transformer transcoding, unified trash, hidden folders, and a SHA-256 verified updater backed by 93 JVM tests across 13 suites.
+- **Tech Stack**: Android, Java / Kotlin, Jetpack Compose, SQLite / Encryption, WorkManager, Media3 Transformer, OAuth 2.0 + PKCE, AES-256-GCM, JUnit
 - **Links**: Case Study: `/projects/drivelens` | [GitHub Repository](https://github.com/Ravindulakshan2393/DriveLens-releases)
 
 ### 3. SwiftDrop - Enterprise Logistics &amp; Parcel Delivery Platform
 - **Category**: web
 - **Description**: Engineered the authentication, RBAC security layer, and centralized Admin Governance Portal for a multi-service logistics platform. Implemented end-to-end Google OAuth 2.0 with stateless JWT issuance, unified KYC partner approval workflows with authenticated blob document previews, IDOR-protected OpenPDF delivery receipts, and PII data masking - backed by 32 automated tests (90.2% auth and 93.8% security JaCoCo coverage).
-- **Tech Stack**: Java, Spring Boot, Spring Security, OAuth 2.0, JWT, React, TypeScript, PostgreSQL, RabbitMQ, Docker, Kubernetes, OpenPDF
+- **Tech Stack**: Java, Spring Boot, Spring Security, OAuth 2.0, JWT, RBAC, React, TypeScript, PostgreSQL, RabbitMQ, Docker, Kubernetes, OpenPDF, JUnit 5, MockMvc
 - **Links**: Case Study: `/projects/swiftdrop` | [GitHub Repository](https://github.com/snimashi20/swiftdrop.git)
 
 ### 4. ConTrack: Container Transportation Management System

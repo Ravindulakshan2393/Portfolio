@@ -330,7 +330,7 @@ function generateArchitecture(fileTree, cssTokens, data) {
 | **Project Title** | ${data.title} |
 | **Meta Description** | ${data.metaDescription} |
 | **Core Architecture** | Modern Astro 5.x Component SSG + Fallback Vanilla Offline Bundle |
-| **Total Skills** | ${data.skills.length} skills across 4 categories |
+| **Total Skills** | ${data.skills.length} skills across ${new Set(data.skills.map(s => s.category)).size} categories |
 | **Total Featured Projects** | ${data.projects.length} showcase projects |
 | **Total Awards & Leadership** | ${data.awards.length} honors & positions |
 | **Total Dedicated Subpages** | ${data.subpages.filter(s => s.route !== '/').length} dedicated case study & award subpages |
@@ -413,6 +413,7 @@ function generateResumeData(data) {
             languages: 'Programming Languages',
             frameworks: 'Web Development Frameworks',
             databases: 'Databases & Cloud',
+            security: 'Security & Backend',
             tools: 'Tools & Hardware',
         }[cat] || cat;
         const list = skills.map(s => `  - **${s.name}** — ${s.level}`).join('\n');

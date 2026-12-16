@@ -1,6 +1,6 @@
 # Portfolio Web Application - Architecture Documentation
 
-> **Auto-generated** on 2026-12-16 12:45:08 UTC by `scripts/update_docs.js`  
+> **Auto-generated** on 2026-12-16 14:37:02 UTC by `scripts/update_docs.js`  
 > Run `npm run docs` to refresh this document.
 
 ---
@@ -12,7 +12,7 @@
 | **Project Title** | Sadeepa Lakshan | Software Engineering & Full-Stack Developer |
 | **Meta Description** | Official Portfolio of Sadeepa Lakshan - BSc (Hons) IT & Management Undergrad @ University of Moratuwa. Software Engineering Intern & Full-Stack Web Developer. |
 | **Core Architecture** | Modern Astro 5.x Component SSG + Fallback Vanilla Offline Bundle |
-| **Total Skills** | 15 skills across 4 categories |
+| **Total Skills** | 21 skills across 5 categories |
 | **Total Featured Projects** | 6 showcase projects |
 | **Total Awards & Leadership** | 6 honors & positions |
 | **Total Dedicated Subpages** | 9 dedicated case study & award subpages |
@@ -48,9 +48,9 @@ dist/
 ├── _astro/
 │   ├── abacus.Bp3Ys4sK.css  (9.0 KB)
 │   ├── ae-sss.DWm6SpbO.css  (11.1 KB)
-│   ├── aegisflow.Bfj89PQW.css  (7.8 KB)
+│   ├── aegisflow.0q6HHCfh.css  (7.7 KB)
+│   ├── BaseLayout.2PFzFWLV.css  (33.3 KB)
 │   ├── BaseLayout.astro_astro_type_script_index_0_lang.f2o1OGH3.js  (7.5 KB)
-│   ├── BaseLayout.CWlWawUy.css  (33.2 KB)
 │   ├── contrack.C_hJFCnS.css  (8.2 KB)
 │   ├── deputy-head-prefect.B9zdRgby.css  (10.0 KB)
 │   ├── drivelens.BO1w0GR1.css  (7.8 KB)
@@ -90,20 +90,20 @@ dist/
 │   ├── ae-sss/
 │   │   └── index.html  (32.3 KB)
 │   ├── aegisflow/
-│   │   └── index.html  (20.4 KB)
+│   │   └── index.html  (19.2 KB)
 │   ├── contrack/
 │   │   └── index.html  (26.2 KB)
 │   ├── drivelens/
-│   │   └── index.html  (23.3 KB)
+│   │   └── index.html  (23.9 KB)
 │   └── swiftdrop/
-│       └── index.html  (24.3 KB)
-└── index.html  (39.4 KB)
+│       └── index.html  (24.4 KB)
+└── index.html  (41.2 KB)
 Documents/
 ├── AE_SSS_SMART_ECOSYSTEM_REPORT.md  (18.4 KB)
 ├── ARCHITECTURE.md  (11.7 KB)
 ├── DEPLOYMENT_GUIDE.md  (4.3 KB)
 ├── FEATURE_EXPANSION_GUIDE.md  (9.0 KB)
-└── RESUME_DATA.md  (6.3 KB)
+└── RESUME_DATA.md  (6.6 KB)
 js/
 └── main.js  (19.6 KB)
 public/
@@ -129,18 +129,18 @@ public/
     └── drivelens-hero.jpeg  (31.3 KB)
 scripts/
 ├── test_ui_ux.js  (4.7 KB)
-└── update_docs.js  (20.7 KB)
+└── update_docs.js  (20.8 KB)
 src/
 ├── components/
-│   ├── About.astro  (6.2 KB)
+│   ├── About.astro  (6.4 KB)
 │   ├── Awards.astro  (6.1 KB)
 │   ├── Contact.astro  (5.7 KB)
 │   ├── Footer.astro  (1.4 KB)
 │   ├── Hero.astro  (4.7 KB)
 │   ├── Navbar.astro  (2.1 KB)
 │   ├── ProjectModal.astro  (0.3 KB)
-│   ├── Projects.astro  (22.5 KB)
-│   ├── Skills.astro  (5.2 KB)
+│   ├── Projects.astro  (22.8 KB)
+│   ├── Skills.astro  (8.5 KB)
 │   └── Stats.astro  (1.9 KB)
 ├── layouts/
 │   └── BaseLayout.astro  (2.0 KB)
@@ -151,10 +151,10 @@ src/
 │   │   └── spirit-of-service.astro  (26.9 KB)
 │   ├── projects/
 │   │   ├── abacus.astro  (30.4 KB)
-│   │   ├── ae-sss.astro  (39.6 KB)
-│   │   ├── aegisflow.astro  (23.8 KB)
+│   │   ├── ae-sss.astro  (39.7 KB)
+│   │   ├── aegisflow.astro  (23.0 KB)
 │   │   ├── contrack.astro  (30.1 KB)
-│   │   ├── drivelens.astro  (26.7 KB)
+│   │   ├── drivelens.astro  (27.2 KB)
 │   │   └── swiftdrop.astro  (27.5 KB)
 │   └── index.astro  (0.6 KB)
 ├── scripts/
@@ -162,7 +162,7 @@ src/
 └── styles/
     └── styles.css  (48.3 KB)
 astro.config.mjs  (0.2 KB)
-index.html  (46.2 KB)
+index.html  (62.2 KB)
 package-lock.json  (125.8 KB)
 package.json  (0.4 KB)
 README.md  (2.6 KB)
