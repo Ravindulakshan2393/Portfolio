@@ -1,0 +1,840 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const project = {
+  title: "SwiftDrop - Enterprise Logistics & Parcel Delivery Platform",
+  subtitle: "Identity, Role-Based Security & Centralized Admin Governance Control Plane",
+  role: "Full-Stack Software Engineer (Identity, Security & Admin Governance)",
+  architecture: "Modular Monolith (core-api) + Event-Driven Notification Microservice (RabbitMQ)",
+  repository: "https://github.com/snimashi20/swiftdrop.git",
+  liveUrl: "https://swiftdropto.homes/",
+  image: `${baseUrl}assets/projects/swiftdrop-banner.png`,
+  techStack: [
+    "Java",
+    "Spring Boot",
+    "Spring Security",
+    "OAuth 2.0",
+    "JWT",
+    "React",
+    "TypeScript",
+    "PostgreSQL",
+    "RabbitMQ",
+    "Docker",
+    "Kubernetes",
+    "OpenPDF",
+    "JUnit 5 / MockMvc",
+    "JaCoCo"
+  ],
+  metrics: [
+    { label: "Automated Tests", value: "32 JUnit / MockMvc" },
+    { label: "Auth Coverage", value: "90.2% JaCoCo" },
+    { label: "Security Coverage", value: "93.8% JaCoCo" },
+    { label: "RBAC Actor Roles", value: "5 Platform Roles" }
+  ],
+  keyHighlights: [
+    "Google OAuth 2.0 (Authorization Code Flow) + custom JWT issuance with account linking and cross-tab session sync.",
+    "Multi-module Admin Control Plane (/admin/overview, user directory, whitelisted staff provisioning, and unified KYC review).",
+    "IDOR-protected OpenPDF receipt generation with supervisory admin override.",
+    "PII masking across public APIs and error handlers, verified by 32 JUnit/MockMvc tests."
+  ]
+};
+---
+
+<BaseLayout 
+  title={`${project.title} | Case Study`}
+  description="Case study for SwiftDrop - Enterprise Logistics & Parcel Delivery Platform: OAuth 2.0 & JWT authentication, RBAC security, centralized Admin Governance & KYC portal, OpenPDF IDOR-protected receipts, and 32 automated MockMvc tests."
+  isHome={false}
+>
+  <section class="section swiftdrop-container" style="padding-top: 125px; padding-bottom: 4rem; min-height: 85vh;">
+    <div class="container" style="max-width: 1140px;">
+      
+      <!-- Top Back Navigation -->
+      <div style="margin-bottom: 1.8rem;">
+        <a href={`${baseUrl}#projects`} class="link-btn" style="display: inline-flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-arrow-left"></i> Back to Projects
+        </a>
+      </div>
+
+      <!-- Hero Header Banner Card -->
+      <div class="hero-banner-card">
+        <div class="banner-image-wrapper">
+          <img 
+            src={project.image} 
+            alt="SwiftDrop - Enterprise Logistics & Parcel Delivery Platform Interface" 
+            class="banner-image"
+          />
+          <div class="banner-overlay"></div>
+        </div>
+        
+        <div class="banner-content">
+          <div class="badge-row">
+            <span class="pill-badge pill-sky">
+              <i class="fa-solid fa-shield-halved"></i> Identity, Security & Admin Governance
+            </span>
+            <span class="pill-badge pill-emerald">
+              <i class="fa-solid fa-cubes"></i> Modular Monolith + RabbitMQ
+            </span>
+            <span class="pill-badge pill-gold">
+              <i class="fa-solid fa-vial-circle-check"></i> 32 Tests · 93.8% Security Coverage
+            </span>
+          </div>
+          
+          <h1 class="banner-title">
+            SwiftDrop - <span class="text-gradient">Enterprise Logistics</span> & Parcel Delivery Platform
+          </h1>
+          <p class="banner-desc">
+            An end-to-end parcel delivery and logistics management platform supporting Customers, Merchants, Couriers, Dispatchers, and Administrators. Primary engineering ownership focused on identity management, RBAC security enforcement, customer self-service profiles, and the multi-module Admin Governance Portal.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Core Engineering Metrics Grid -->
+      <div class="metrics-grid">
+        {project.metrics.map(m => (
+          <div class="metric-card">
+            <div class="metric-value">{m.value}</div>
+            <div class="metric-label">{m.label}</div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Main Content & Sidebar Layout -->
+      <div class="detail-layout">
+        
+        <!-- Main Case Study Content -->
+        <div class="detail-main">
+          
+          <!-- 1. Platform Overview & Distributed Architecture -->
+          <article class="terminal-card content-card">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">Platform Overview & System Architecture</span>
+            </div>
+            <div class="terminal-body" style="line-height: 1.8;">
+              <h2 class="section-heading">
+                <i class="fa-solid fa-diagram-project" style="color: var(--primary); margin-right: 8px;"></i>
+                1. Platform Overview & Hybrid Architecture
+              </h2>
+              <p style="color: var(--text-muted); margin-bottom: 1.4rem;">
+                SwiftDrop orchestrates island-wide parcel dispatch, tracking, and partner onboarding across five distinct user personas. The system combines a <strong>Spring Boot Modular Monolith (<code>core-api</code>)</strong> with an asynchronous <strong>RabbitMQ Event-Driven Notification Microservice</strong>, backed by <strong>PostgreSQL</strong>, a <strong>React + TypeScript</strong> frontend, and containerized deployment via <strong>Docker & Kubernetes</strong>.
+              </p>
+
+              <div class="architecture-grid">
+                <div class="arch-card">
+                  <div class="arch-badge">CORE-API</div>
+                  <h4>Modular Monolith (Spring Boot)</h4>
+                  <p>Central domain services handling authentication, RBAC enforcement, parcel workflows, OpenPDF receipt rendering, and Admin Governance APIs.</p>
+                </div>
+
+                <div class="arch-card">
+                  <div class="arch-badge">ASYNC WORKER</div>
+                  <h4>Notification Microservice</h4>
+                  <p>Decoupled event-driven consumer connected over RabbitMQ for non-blocking parcel status updates and account alerts.</p>
+                </div>
+
+                <div class="arch-card">
+                  <div class="arch-badge">CLIENT SPA</div>
+                  <h4>React + TypeScript Frontend</h4>
+                  <p>Type-safe user interfaces covering self-service customer profiles, multi-tab session synchronization, and Admin Control Plane dashboards.</p>
+                </div>
+
+                <div class="arch-card">
+                  <div class="arch-badge">CLOUD INFRA</div>
+                  <h4>PostgreSQL, Docker & Kubernetes</h4>
+                  <p>Relational persistence with containerized service isolation and Kubernetes orchestration for scalable multi-service deployment.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. End-to-End OAuth 2.0 & Stateless JWT Authentication -->
+          <article class="terminal-card content-card">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">Identity & Stateless Authentication Flow</span>
+            </div>
+            <div class="terminal-body" style="line-height: 1.8;">
+              <h2 class="section-heading">
+                <i class="fa-solid fa-key" style="color: var(--secondary); margin-right: 8px;"></i>
+                2. End-to-End OAuth 2.0 & Stateless JWT Authentication
+              </h2>
+              <p style="color: var(--text-muted); margin-bottom: 1.4rem;">
+                Engineered a zero-trust authentication layer supporting both local credential login and Google federated sign-in without exposing OAuth secrets to the browser:
+              </p>
+
+              <div class="modules-stack">
+                <div class="module-item">
+                  <div class="module-icon"><i class="fa-brands fa-google"></i></div>
+                  <div>
+                    <h4>Google OAuth 2.0 (Authorization Code Flow)</h4>
+                    <p>Implemented server-side authorization code exchange keeping <code>client_secret</code> strictly on the backend, seamlessly linking existing local accounts by verified identity and issuing custom role-scoped JWTs.</p>
+                  </div>
+                </div>
+
+                <div class="module-item">
+                  <div class="module-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+                  <div>
+                    <h4>Cross-Tab Session Synchronization (<code>AuthContext</code>)</h4>
+                    <p>Built reactive browser storage event listeners inside React's <code>AuthContext</code> so login, logout, and role updates propagate instantaneously across every open browser tab.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Centralized Admin Governance & KYC Control Plane -->
+          <article class="terminal-card content-card">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">Admin Control Plane & Protected KYC Viewer</span>
+            </div>
+            <div class="terminal-body" style="line-height: 1.8;">
+              <h2 class="section-heading">
+                <i class="fa-solid fa-user-shield" style="color: var(--accent-gold); margin-right: 8px;"></i>
+                3. Centralized Admin Governance & KYC Control Plane
+              </h2>
+              <p style="color: var(--text-muted); margin-bottom: 1.4rem;">
+                Architected the multi-module Admin Portal spanning dedicated governance views to streamline operational oversight and partner onboarding:
+              </p>
+
+              <div class="contributions-list">
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>Multi-Module Admin Routing & Live KPIs</h4>
+                    <p>Built structured governance routes (<code>/admin/overview</code>, <code>/admin/users</code>, <code>/admin/users/new</code>, <code>/admin/users/:id/review</code>) delivering real-time operational KPI metrics, inline partner approval queues, and centralized role assignment.</p>
+                  </div>
+                </div>
+
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>Whitelisted Staff Provisioning & BCrypt Hashing</h4>
+                    <p>Enforced strict role whitelisting during internal staff creation - permitting only <code>COURIER</code> and <code>DISPATCHER</code> provisioning - backed by BCrypt password hashing and least-privilege validation.</p>
+                  </div>
+                </div>
+
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>Authenticated Blob KYC Document Viewer (<code>ProtectedDocumentImage</code>)</h4>
+                    <p>Replaced public static file URLs with a secure <code>ProtectedDocumentImage</code> component that fetches sensitive NIC and driving license scans via authenticated blob requests protected by <code>@PreAuthorize("hasRole('ADMIN')")</code>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. IDOR-Protected Receipts, Data Privacy & Automated Testing -->
+          <article class="terminal-card content-card" style="border-color: rgba(56, 189, 248, 0.4);">
+            <div class="terminal-header" style="background: rgba(56, 189, 248, 0.1);">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title" style="color: var(--primary);">Security Hardening, Receipts & Test Verification</span>
+            </div>
+            <div class="terminal-body" style="line-height: 1.8;">
+              <h2 class="section-heading" style="color: var(--primary);">
+                <i class="fa-solid fa-lock" style="margin-right: 8px;"></i>
+                4. IDOR-Protected Receipts, PII Masking & Automated Testing
+              </h2>
+
+              <div class="contributions-list">
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>IDOR-Protected Delivery Receipts (OpenPDF)</h4>
+                    <p>Developed dynamic OpenPDF receipt generation for delivered parcels with strict resource-ownership verification returning <code>403 Forbidden</code> to unauthorized callers, alongside a supervisory admin override for dispute resolution.</p>
+                  </div>
+                </div>
+
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>PII Data Masking & Exception Hardening</h4>
+                    <p>Enforced automated masking of phone numbers and physical addresses across public parcel tracking endpoints and centralized exception handlers - guaranteeing zero stack traces or sensitive data leak into responses or logs.</p>
+                  </div>
+                </div>
+
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>32 Automated Unit & Integration Tests (JUnit 5 / MockMvc)</h4>
+                    <p>Authored a comprehensive suite of <strong>32 MockMvc & JUnit 5 tests</strong> verifying authentication flows, RBAC guards, IDOR defenses, and error masking - achieving <strong>90.2% authentication</strong> and <strong>93.8% security</strong> JaCoCo code coverage.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Right Sidebar Info Cards -->
+        <aside class="detail-sidebar">
+          
+          <!-- Role & Engineering Scope Card -->
+          <div class="sidebar-box client-supervision-card">
+            <div class="sidebar-header-badge">
+              <span class="badge-icon">🛡️</span>
+              <h3>Role &amp; Engineering Scope</h3>
+            </div>
+            <div class="supervision-info">
+              <div class="sup-row">
+                <span class="sup-label">Primary Role:</span>
+                <strong class="sup-val">Full-Stack Software Engineer</strong>
+              </div>
+              <div class="sup-row">
+                <span class="sup-label">Identity &amp; Session Plane:</span>
+                <strong class="sup-val">OAuth 2.0 Authorization Code Flow, JWT Issuance &amp; Cross-Tab AuthContext Sync</strong>
+              </div>
+              <div class="sup-row">
+                <span class="sup-label">Security Boundaries:</span>
+                <strong class="sup-val">RBAC Guards, IDOR-Protected OpenPDF Receipts &amp; Public PII Masking</strong>
+              </div>
+              <div class="sup-row">
+                <span class="sup-label">Admin Control Plane:</span>
+                <strong class="sup-val">Unified KYC Blob Review, Whitelisted Staff Provisioning &amp; Operational KPIs</strong>
+              </div>
+              <div class="sup-row">
+                <span class="sup-label">Quality Assurance:</span>
+                <strong class="sup-val">Automated MockMvc &amp; JUnit 5 Security Regression Gates</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech Stack Card -->
+          <div class="sidebar-box">
+            <h3 class="sidebar-title">Technology Stack</h3>
+            <div class="stack-tags-list">
+              {project.techStack.map(tech => (
+                <span class="tech-pill">{tech}</span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Key Highlights Card -->
+          <div class="sidebar-box">
+            <h3 class="sidebar-title">Key Engineering Highlights</h3>
+            <ul class="highlights-list">
+              {project.keyHighlights.map(item => (
+                <li class="highlight-bullet-item">
+                  <i class="fa-solid fa-circle-check" style="color: var(--primary); margin-top: 3px; flex-shrink: 0;"></i>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Repository & Live Platform CTA Card -->
+          <div class="sidebar-box">
+            <h3 class="sidebar-title">Repository &amp; Live Platform</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+              Explore the SwiftDrop Spring Boot core API, RabbitMQ notification service, and React + TypeScript frontend on GitHub, or visit the live deployment.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <a 
+                href={project.liveUrl} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                style="width: 100%; justify-content: center; font-size: 0.9rem;"
+              >
+                <i class="fa-solid fa-globe"></i> Visit Live Platform <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem; margin-left: 4px;"></i>
+              </a>
+              <a 
+                href={project.repository} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+                style="width: 100%; justify-content: center; font-size: 0.9rem;"
+              >
+                <i class="fa-brands fa-github"></i> View Repository <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem; margin-left: 4px;"></i>
+              </a>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+
+      <!-- Bottom Action CTA -->
+      <div class="github-cta-box" style="margin-top: 3.5rem;">
+        <div class="cta-info">
+          <i class="fa-solid fa-shield-halved cta-icon" style="color: var(--primary);"></i>
+          <div>
+            <h4>Interested in Secure Full-Stack & Backend Systems?</h4>
+            <p>Explore more software engineering case studies or reach out to discuss internship opportunities.</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href={`${baseUrl}#projects`} class="btn btn-primary">
+            <i class="fa-solid fa-folder-open"></i> View All Projects
+          </a>
+          <a href={`${baseUrl}#contact`} class="btn btn-secondary">
+            <i class="fa-solid fa-envelope"></i> Contact Sadeepa
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero Banner */
+  .hero-banner-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    margin-bottom: 2.5rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .banner-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+  }
+
+  .banner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hero-banner-card:hover .banner-image {
+    transform: scale(1.03);
+  }
+
+  .banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(7, 10, 18, 0.97) 0%, rgba(7, 10, 18, 0.72) 50%, rgba(7, 10, 18, 0.25) 100%);
+  }
+
+  .banner-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem 2.5rem;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1.2rem;
+  }
+
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+  }
+
+  .pill-sky {
+    background: rgba(56, 189, 248, 0.15);
+    color: #bae6fd;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+  }
+
+  .pill-emerald {
+    background: rgba(62, 207, 142, 0.15);
+    color: #a7f3d0;
+    border: 1px solid rgba(62, 207, 142, 0.4);
+  }
+
+  .pill-gold {
+    background: rgba(251, 191, 36, 0.15);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+  }
+
+  .banner-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #f8fafc;
+    margin-bottom: 0.8rem;
+  }
+
+  .banner-desc {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    max-width: 860px;
+    line-height: 1.6;
+  }
+
+  /* Metrics Grid */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .metric-card {
+    padding: 1.4rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    backdrop-filter: var(--glass-backdrop);
+    text-align: center;
+    transition: transform var(--transition-normal), border-color var(--transition-normal);
+  }
+
+  .metric-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-glow);
+  }
+
+  .metric-value {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+
+  .metric-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+
+  /* Layout */
+  .detail-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .detail-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .content-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+  }
+
+  .section-heading {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Architecture Grid */
+  .architecture-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .arch-card {
+    padding: 1.2rem;
+    border-radius: var(--radius-sm);
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border-color);
+  }
+
+  .arch-badge {
+    font-size: 0.68rem;
+    font-family: var(--font-code);
+    font-weight: 700;
+    color: var(--secondary);
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+
+  .arch-card h4 {
+    font-size: 0.92rem;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+
+  .arch-card p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Modules Stack */
+  .modules-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .module-item {
+    display: flex;
+    gap: 14px;
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border-color);
+  }
+
+  .module-icon {
+    font-size: 1.2rem;
+    color: var(--accent-gold);
+    padding-top: 2px;
+  }
+
+  .module-item h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+
+  .module-item p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Contributions List */
+  .contributions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 0.5rem;
+  }
+
+  .contribution-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .contrib-bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    margin-top: 8px;
+    flex-shrink: 0;
+    box-shadow: 0 0 10px var(--primary);
+  }
+
+  .contribution-item h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+
+  .contribution-item p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Sidebar */
+  .detail-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .sidebar-box {
+    padding: 1.4rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    backdrop-filter: var(--glass-backdrop);
+  }
+
+  .sidebar-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .client-supervision-card {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(15, 23, 42, 0.85) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.1);
+  }
+
+  .sidebar-header-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.8rem;
+  }
+
+  .badge-icon {
+    font-size: 1.2rem;
+  }
+
+  .sidebar-header-badge h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #bae6fd;
+  }
+
+  :global(body.light-theme) .sidebar-header-badge h3 {
+    color: #0369a1;
+  }
+
+  :global(body.light-theme) .module-item {
+    background: var(--bg-card);
+  }
+
+  .supervision-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.82rem;
+  }
+
+  .sup-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sup-label {
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--font-code);
+  }
+
+  .sup-val {
+    color: var(--text-main);
+  }
+
+  .stack-tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tech-pill {
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-family: var(--font-code);
+    color: var(--primary);
+  }
+
+  .highlights-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .highlight-bullet-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  code {
+    font-family: var(--font-code);
+    font-size: 0.82em;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--primary);
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 992px) {
+    .metrics-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .detail-layout {
+      grid-template-columns: 1fr;
+    }
+    .banner-title {
+      font-size: 1.7rem;
+    }
+    .architecture-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .banner-image-wrapper {
+      height: 220px;
+    }
+    .banner-overlay {
+      display: none;
+    }
+    .banner-content {
+      position: relative;
+      padding: 1.25rem 1rem;
+      background: var(--bg-card);
+    }
+    .banner-title {
+      font-size: 1.4rem;
+      color: var(--text-main);
+    }
+    .banner-desc {
+      color: var(--text-muted);
+    }
+    .metrics-grid {
+      grid-template-columns: 1fr;
+    }
+    .terminal-body {
+      padding: 1.2rem 1rem !important;
+    }
+    .sidebar-box {
+      padding: 1.2rem 1rem;
+    }
+  }
+</style>

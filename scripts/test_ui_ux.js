@@ -94,6 +94,9 @@ function checkPage(file) {
 
 console.log('🚀 Running UI/UX & Asset Audit on dist/ build outputs...');
 checkPage('dist/index.html');
+checkPage('dist/projects/aegisflow/index.html');
+checkPage('dist/projects/drivelens/index.html');
+checkPage('dist/projects/swiftdrop/index.html');
 checkPage('dist/projects/abacus/index.html');
 checkPage('dist/projects/ae-sss/index.html');
 checkPage('dist/projects/contrack/index.html');

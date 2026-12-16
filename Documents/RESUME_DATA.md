@@ -1,6 +1,6 @@
 # Sadeepa Lakshan - Master Resume Data Reference
 
-> **Auto-generated** on 2026-11-14 07:10:55 UTC by `scripts/update_docs.js`  
+> **Auto-generated** on 2026-12-16 12:45:08 UTC by `scripts/update_docs.js`  
 > Run `npm run docs` to refresh this document.
 
 ---
@@ -42,19 +42,37 @@
 
 ## Featured Projects
 
-### 1. ConTrack: Container Transportation Management System
+### 1. AegisFlow - Smart Multi-Tenant FMCG Micro-Distribution &amp; Credit Recovery Management System
+- **Category**: web
+- **Description**: Individual Software Engineering Project (IS3920, Department of Interdisciplinary Studies, Faculty of Information Technology, University of Moratuwa). Core platform implemented with PostgreSQL Row-Level Security (<code>SET LOCAL app.current_tenant</code>), cold-start retailer credit governance (admin-customizable <code>&lt;= 25,000 LKR</code> default cap), FEFO batch stock allocation with trilingual (English, Sinhala, Tamil) views, and offline-first <code>Dexie.js</code> batch sync; ML credit risk scoring and mobile extensions in roadmap.
+- **Tech Stack**: React, TypeScript, Vite, Node.js, Express, PostgreSQL, Dexie.js
+- **Links**: Case Study: `/projects/aegisflow`
+
+### 2. DriveLens - Unified Google Drive &amp; Local Media Gallery
+- **Category**: mobile
+- **Description**: Zero-backend Android media gallery unifying Google Drive (<code>drive.file</code> + Google Picker) with local and SD card storage. Engineered with Android Keystore AES-256-GCM TokenVault, PBKDF2-HMAC-SHA256 lock, WorkManager backup queues, Media3 Transformer video transcoding, and a SHA-256 verified GitHub Releases updater backed by 93 JVM tests.
+- **Tech Stack**: Kotlin, Jetpack Compose, Material 3, MVVM, Coroutines &amp; Flow, Media3 Transformer, WorkManager, OAuth 2.0 + PKCE, AES-256-GCM, JUnit
+- **Links**: Case Study: `/projects/drivelens` | [GitHub Repository](https://github.com/Ravindulakshan2393/DriveLens-releases)
+
+### 3. SwiftDrop - Enterprise Logistics &amp; Parcel Delivery Platform
+- **Category**: web
+- **Description**: Engineered the authentication, RBAC security layer, and centralized Admin Governance Portal for a multi-service logistics platform. Implemented end-to-end Google OAuth 2.0 with stateless JWT issuance, unified KYC partner approval workflows with authenticated blob document previews, IDOR-protected OpenPDF delivery receipts, and PII data masking - backed by 32 automated tests (90.2% auth and 93.8% security JaCoCo coverage).
+- **Tech Stack**: Java, Spring Boot, Spring Security, OAuth 2.0, JWT, React, TypeScript, PostgreSQL, RabbitMQ, Docker, Kubernetes, OpenPDF
+- **Links**: Case Study: `/projects/swiftdrop` | [GitHub Repository](https://github.com/snimashi20/swiftdrop.git)
+
+### 4. ConTrack: Container Transportation Management System
 - **Category**: web
 - **Description**: Container transport management web platform built for Rysera Innovations featuring supplier bidding engine, driver/fleet management, checkpoint clearance tracking, and document upload workflow leveraging Supabase Storage.
 - **Tech Stack**: React.js, Node.js, Express.js, Supabase, Tailwind CSS
 - **Links**: Case Study: `/projects/contrack` | [GitHub Repository](https://github.com/hemi-chk/conntrack-new.git)
 
-### 2. Abacus Genius 1.0
+### 5. Abacus Genius 1.0
 - **Category**: iot
 - **Description**: Interactive educational hardware device integrated with Arduino Mega, ESP8266 wireless communication, rotary encoders, 16×2 LCD, 4×4 keypad, DFPlayer Mini audio module, motion/touch sensors, and smart power management. Exhibited at FIT Expo 2025 (UoM).
 - **Tech Stack**: Arduino Mega, ESP8266, Embedded C++, Rotary Encoders, DFPlayer Mini
 - **Links**: Case Study: `/projects/abacus` | [GitHub Repository](https://github.com/Ravindulakshan2393/Abacus-Genius-1.0.git)
 
-### 3. AE-SSS: Smart Surveillance & Response System
+### 6. AE-SSS: Smart Surveillance & Response System
 - **Category**: iot
 - **Description**: Decentralized multi-agent edge-AI architecture for high-density transit hubs (Pettah Bus Stand) running on NVIDIA Jetson Orin Nano with 5-stage control loop and privacy-by-design RAM scrubbing.
 - **Tech Stack**: System Architecture, Multi-Agent AI, Edge Computing, Jetson Orin Nano

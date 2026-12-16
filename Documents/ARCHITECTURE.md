@@ -1,6 +1,6 @@
 # Portfolio Web Application - Architecture Documentation
 
-> **Auto-generated** on 2026-11-14 07:10:55 UTC by `scripts/update_docs.js`  
+> **Auto-generated** on 2026-12-16 12:45:08 UTC by `scripts/update_docs.js`  
 > Run `npm run docs` to refresh this document.
 
 ---
@@ -13,9 +13,9 @@
 | **Meta Description** | Official Portfolio of Sadeepa Lakshan - BSc (Hons) IT & Management Undergrad @ University of Moratuwa. Software Engineering Intern & Full-Stack Web Developer. |
 | **Core Architecture** | Modern Astro 5.x Component SSG + Fallback Vanilla Offline Bundle |
 | **Total Skills** | 15 skills across 4 categories |
-| **Total Featured Projects** | 3 showcase projects |
+| **Total Featured Projects** | 6 showcase projects |
 | **Total Awards & Leadership** | 6 honors & positions |
-| **Total Dedicated Subpages** | 6 dedicated case study & award subpages |
+| **Total Dedicated Subpages** | 9 dedicated case study & award subpages |
 | **Deployment Target** | GitHub Pages (`https://Ravindulakshan2393.github.io/Portfolio/`) via GitHub Actions |
 
 ---
@@ -36,9 +36,11 @@ assets/
 │   ├── abacus-hardware-setup.jpg  (172.2 KB)
 │   ├── abacus-team.jpg  (211.9 KB)
 │   ├── ae-sss-certificate.jpg  (153.0 KB)
+│   ├── aegisflow-banner.png  (123.7 KB)
 │   ├── aesss-team.jpg  (204.0 KB)
-│   └── contrack-banner.jpg  (178.5 KB)
-├── profile.jpg  (100.2 KB)
+│   ├── contrack-banner.jpg  (178.5 KB)
+│   └── swiftdrop-banner.png  (126.4 KB)
+├── profile.jpg  (218.3 KB)
 └── symbol.png  (954.6 KB)
 css/
 └── styles.css  (40.1 KB)
@@ -46,12 +48,15 @@ dist/
 ├── _astro/
 │   ├── abacus.Bp3Ys4sK.css  (9.0 KB)
 │   ├── ae-sss.DWm6SpbO.css  (11.1 KB)
+│   ├── aegisflow.Bfj89PQW.css  (7.8 KB)
 │   ├── BaseLayout.astro_astro_type_script_index_0_lang.f2o1OGH3.js  (7.5 KB)
-│   ├── BaseLayout.Bc2o03X8.css  (32.7 KB)
+│   ├── BaseLayout.CWlWawUy.css  (33.2 KB)
 │   ├── contrack.C_hJFCnS.css  (8.2 KB)
 │   ├── deputy-head-prefect.B9zdRgby.css  (10.0 KB)
+│   ├── drivelens.BO1w0GR1.css  (7.8 KB)
 │   ├── nena-aruna.Be_6G87p.css  (8.7 KB)
-│   └── spirit-of-service.BBN6iYDo.css  (8.3 KB)
+│   ├── spirit-of-service.BBN6iYDo.css  (8.3 KB)
+│   └── swiftdrop.hIDEjIOj.css  (7.7 KB)
 ├── assets/
 │   ├── awards/
 │   │   ├── deputy-head-prefect-certificate.jpg  (149.2 KB)
@@ -64,52 +69,66 @@ dist/
 │   │   ├── abacus-hardware-setup.jpg  (172.2 KB)
 │   │   ├── abacus-team.jpg  (211.9 KB)
 │   │   ├── ae-sss-certificate.jpg  (153.0 KB)
+│   │   ├── aegisflow-banner.png  (123.7 KB)
 │   │   ├── aesss-team.jpg  (204.0 KB)
-│   │   └── contrack-banner.jpg  (178.5 KB)
-│   ├── profile.jpg  (100.2 KB)
+│   │   ├── contrack-banner.jpg  (178.5 KB)
+│   │   └── swiftdrop-banner.png  (126.4 KB)
+│   ├── profile.jpg  (218.3 KB)
 │   └── symbol.png  (954.6 KB)
 ├── awards/
 │   ├── deputy-head-prefect/
-│   │   └── index.html  (21.6 KB)
+│   │   └── index.html  (21.8 KB)
 │   ├── nena-aruna/
-│   │   └── index.html  (22.1 KB)
+│   │   └── index.html  (22.3 KB)
 │   └── spirit-of-service/
-│       └── index.html  (21.5 KB)
+│       └── index.html  (21.7 KB)
+├── images/
+│   └── drivelens-hero.jpeg  (31.3 KB)
 ├── projects/
 │   ├── abacus/
-│   │   └── index.html  (25.3 KB)
+│   │   └── index.html  (25.5 KB)
 │   ├── ae-sss/
-│   │   └── index.html  (32.0 KB)
-│   └── contrack/
-│       └── index.html  (25.9 KB)
-└── index.html  (31.4 KB)
+│   │   └── index.html  (32.3 KB)
+│   ├── aegisflow/
+│   │   └── index.html  (20.4 KB)
+│   ├── contrack/
+│   │   └── index.html  (26.2 KB)
+│   ├── drivelens/
+│   │   └── index.html  (23.3 KB)
+│   └── swiftdrop/
+│       └── index.html  (24.3 KB)
+└── index.html  (39.4 KB)
 Documents/
 ├── AE_SSS_SMART_ECOSYSTEM_REPORT.md  (18.4 KB)
-├── ARCHITECTURE.md  (10.4 KB)
+├── ARCHITECTURE.md  (11.7 KB)
 ├── DEPLOYMENT_GUIDE.md  (4.3 KB)
 ├── FEATURE_EXPANSION_GUIDE.md  (9.0 KB)
-└── RESUME_DATA.md  (4.0 KB)
+└── RESUME_DATA.md  (6.3 KB)
 js/
 └── main.js  (19.6 KB)
 public/
-└── assets/
-    ├── awards/
-    │   ├── deputy-head-prefect-certificate.jpg  (149.2 KB)
-    │   ├── ieee-cs-r10-certificate.jpg  (153.0 KB)
-    │   ├── nena-aruna-appreciation-letter.jpg  (174.8 KB)
-    │   ├── prefect-guild-ceremony.jpg  (144.5 KB)
-    │   └── spirit-of-service-certificate.jpg  (158.6 KB)
-    ├── projects/
-    │   ├── abacus-certificate.jpg  (153.0 KB)
-    │   ├── abacus-hardware-setup.jpg  (172.2 KB)
-    │   ├── abacus-team.jpg  (211.9 KB)
-    │   ├── ae-sss-certificate.jpg  (153.0 KB)
-    │   ├── aesss-team.jpg  (204.0 KB)
-    │   └── contrack-banner.jpg  (178.5 KB)
-    ├── profile.jpg  (100.2 KB)
-    └── symbol.png  (954.6 KB)
+├── assets/
+│   ├── awards/
+│   │   ├── deputy-head-prefect-certificate.jpg  (149.2 KB)
+│   │   ├── ieee-cs-r10-certificate.jpg  (153.0 KB)
+│   │   ├── nena-aruna-appreciation-letter.jpg  (174.8 KB)
+│   │   ├── prefect-guild-ceremony.jpg  (144.5 KB)
+│   │   └── spirit-of-service-certificate.jpg  (158.6 KB)
+│   ├── projects/
+│   │   ├── abacus-certificate.jpg  (153.0 KB)
+│   │   ├── abacus-hardware-setup.jpg  (172.2 KB)
+│   │   ├── abacus-team.jpg  (211.9 KB)
+│   │   ├── ae-sss-certificate.jpg  (153.0 KB)
+│   │   ├── aegisflow-banner.png  (123.7 KB)
+│   │   ├── aesss-team.jpg  (204.0 KB)
+│   │   ├── contrack-banner.jpg  (178.5 KB)
+│   │   └── swiftdrop-banner.png  (126.4 KB)
+│   ├── profile.jpg  (218.3 KB)
+│   └── symbol.png  (954.6 KB)
+└── images/
+    └── drivelens-hero.jpeg  (31.3 KB)
 scripts/
-├── test_ui_ux.js  (4.6 KB)
+├── test_ui_ux.js  (4.7 KB)
 └── update_docs.js  (20.7 KB)
 src/
 ├── components/
@@ -117,10 +136,10 @@ src/
 │   ├── Awards.astro  (6.1 KB)
 │   ├── Contact.astro  (5.7 KB)
 │   ├── Footer.astro  (1.4 KB)
-│   ├── Hero.astro  (4.9 KB)
-│   ├── Navbar.astro  (1.8 KB)
+│   ├── Hero.astro  (4.7 KB)
+│   ├── Navbar.astro  (2.1 KB)
 │   ├── ProjectModal.astro  (0.3 KB)
-│   ├── Projects.astro  (10.8 KB)
+│   ├── Projects.astro  (22.5 KB)
 │   ├── Skills.astro  (5.2 KB)
 │   └── Stats.astro  (1.9 KB)
 ├── layouts/
@@ -128,17 +147,20 @@ src/
 ├── pages/
 │   ├── awards/
 │   │   ├── deputy-head-prefect.astro  (29.3 KB)
-│   │   ├── nena-aruna.astro  (27.8 KB)
+│   │   ├── nena-aruna.astro  (27.7 KB)
 │   │   └── spirit-of-service.astro  (26.9 KB)
 │   ├── projects/
 │   │   ├── abacus.astro  (30.4 KB)
-│   │   ├── ae-sss.astro  (39.7 KB)
-│   │   └── contrack.astro  (30.1 KB)
+│   │   ├── ae-sss.astro  (39.6 KB)
+│   │   ├── aegisflow.astro  (23.8 KB)
+│   │   ├── contrack.astro  (30.1 KB)
+│   │   ├── drivelens.astro  (26.7 KB)
+│   │   └── swiftdrop.astro  (27.5 KB)
 │   └── index.astro  (0.6 KB)
 ├── scripts/
 │   └── main.js  (17.6 KB)
 └── styles/
-    └── styles.css  (47.4 KB)
+    └── styles.css  (48.3 KB)
 astro.config.mjs  (0.2 KB)
 index.html  (46.2 KB)
 package-lock.json  (125.8 KB)
@@ -189,7 +211,10 @@ README.md  (2.6 KB)
 - **`/awards/spirit-of-service`** → Source: [`src/pages/awards/spirit-of-service.astro`](../src/pages/awards/spirit-of-service.astro)
 - **`/projects/abacus`** → Source: [`src/pages/projects/abacus.astro`](../src/pages/projects/abacus.astro)
 - **`/projects/ae-sss`** → Source: [`src/pages/projects/ae-sss.astro`](../src/pages/projects/ae-sss.astro)
+- **`/projects/aegisflow`** → Source: [`src/pages/projects/aegisflow.astro`](../src/pages/projects/aegisflow.astro)
 - **`/projects/contrack`** → Source: [`src/pages/projects/contrack.astro`](../src/pages/projects/contrack.astro)
+- **`/projects/drivelens`** → Source: [`src/pages/projects/drivelens.astro`](../src/pages/projects/drivelens.astro)
+- **`/projects/swiftdrop`** → Source: [`src/pages/projects/swiftdrop.astro`](../src/pages/projects/swiftdrop.astro)
 
 ---
 

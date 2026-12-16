@@ -13,27 +13,27 @@ const isAwardPage = pathname.includes('/awards/');
 
 <header class="navbar" id="navbar">
     <div class="nav-container">
-        <a href={`${baseUrl}#hero`} class="nav-brand">
-            <img src={`${baseUrl}assets/symbol.png`} alt="Emblem" class="brand-symbol-img" />
-            <span class="brand-name">Sadeepa Lakshan</span>
+        <a href={`${baseUrl}#hero`} class="nav-brand whitespace-nowrap shrink-0">
+            <img src={`${baseUrl}assets/symbol.png`} alt="Emblem" class="brand-symbol-img shrink-0" />
+            <span class="brand-name whitespace-nowrap shrink-0">Sadeepa Lakshan</span>
         </a>
 
         <nav class="nav-menu" id="nav-menu">
-            <a href={`${baseUrl}#hero`} class={`nav-link ${isHome && !isProjectPage && !isAwardPage ? 'active' : ''}`} id="nav-link-hero">Home</a>
-            <a href={`${baseUrl}#about`} class="nav-link" id="nav-link-about">About</a>
-            <a href={`${baseUrl}#skills`} class="nav-link" id="nav-link-skills">Skills</a>
-            <a href={`${baseUrl}#projects`} class={`nav-link ${isProjectPage ? 'active' : ''}`} id="nav-link-projects">Projects</a>
-            <a href={`${baseUrl}#awards`} class={`nav-link ${isAwardPage ? 'active' : ''}`} id="nav-link-awards">Awards</a>
-            <a href={`${baseUrl}#github-stats`} class="nav-link" id="nav-link-stats">Stats</a>
-            <a href={`${baseUrl}#contact`} class="nav-link" id="nav-link-contact">Contact</a>
+            <a href={`${baseUrl}#hero`} class={`nav-link whitespace-nowrap shrink-0 ${isHome && !isProjectPage && !isAwardPage ? 'active' : ''}`} id="nav-link-hero">Home</a>
+            <a href={`${baseUrl}#about`} class="nav-link whitespace-nowrap shrink-0" id="nav-link-about">About</a>
+            <a href={`${baseUrl}#skills`} class="nav-link whitespace-nowrap shrink-0" id="nav-link-skills">Skills</a>
+            <a href={`${baseUrl}#projects`} class={`nav-link whitespace-nowrap shrink-0 ${isProjectPage ? 'active' : ''}`} id="nav-link-projects">Projects</a>
+            <a href={`${baseUrl}#awards`} class={`nav-link whitespace-nowrap shrink-0 ${isAwardPage ? 'active' : ''}`} id="nav-link-awards">Awards</a>
+            <a href={`${baseUrl}#github-stats`} class="nav-link whitespace-nowrap shrink-0" id="nav-link-stats">Stats</a>
+            <a href={`${baseUrl}#contact`} class="nav-link whitespace-nowrap shrink-0" id="nav-link-contact">Contact</a>
         </nav>
 
-        <div class="nav-actions">
-            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+        <div class="nav-actions shrink-0">
+            <button class="theme-toggle shrink-0" id="theme-toggle" aria-label="Toggle Theme">
                 <i class="fa-solid fa-moon"></i>
             </button>
-            <a href={`${baseUrl}#contact`} class="btn btn-sm btn-primary">Hire Me</a>
-            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">
+            <a href={`${baseUrl}#contact`} class="btn btn-sm btn-primary whitespace-nowrap shrink-0">Hire Me</a>
+            <button class="mobile-menu-btn shrink-0" id="mobile-menu-btn" aria-label="Toggle Menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>

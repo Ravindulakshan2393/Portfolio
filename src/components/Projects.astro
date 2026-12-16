@@ -15,11 +15,188 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <div class="category-filters">
             <button class="project-filter-btn active" data-project-category="all" id="proj-filter-all">All</button>
             <button class="project-filter-btn" data-project-category="web" id="proj-filter-web">Web Apps</button>
+            <button class="project-filter-btn" data-project-category="mobile" id="proj-filter-mobile">Mobile Apps</button>
             <button class="project-filter-btn" data-project-category="iot" id="proj-filter-iot">IoT Devices</button>
         </div>
 
         <div class="projects-grid">
-            <!-- Project 1: ConTrack -->
+            <!-- Project 1: AegisFlow -->
+            <div class="project-card" data-project-cat="web">
+                <div class="project-image-wrapper">
+                    <div class="project-graphic iot-graphic">
+                        <div class="window-bar">
+                            <span class="dot-btn"></span><span class="dot-btn"></span><span class="dot-btn"></span>
+                            <span class="window-title">AegisFlow - Multi-Tenant FMCG Platform</span>
+                        </div>
+                        <div class="graphic-content iot-content">
+                            <div class="sensor-chip">
+                                <i class="fa-solid fa-layer-group" style="color: var(--primary);"></i>
+                                <span>PostgreSQL RLS + React / TS</span>
+                            </div>
+                            <div class="sensor-values">
+                                <div class="s-val"><span>Status</span><b>In Progress (IS3920)</b></div>
+                                <div class="s-val"><span>Offline Sync</span><b>Dexie.js Batch Sync</b></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href={`${baseUrl}projects/aegisflow`} class="btn btn-sm btn-primary">
+                            <i class="fa-solid fa-file-lines"></i> View Case Study
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type"><i class="fa-solid fa-spinner" style="color: var(--accent-gold); margin-right: 4px;"></i> In Progress / Active Development · IS3920 (UoM)</span>
+                    <h3 class="project-title">AegisFlow - Smart Multi-Tenant FMCG Micro-Distribution &amp; Credit Recovery Management System</h3>
+                    <p class="project-desc">
+                        Individual Software Engineering Project (IS3920, Department of Interdisciplinary Studies, Faculty of Information Technology, University of Moratuwa). Core platform implemented with PostgreSQL Row-Level Security (<code>SET LOCAL app.current_tenant</code>), cold-start retailer credit governance (admin-customizable <code>&lt;= 25,000 LKR</code> default cap), FEFO batch stock allocation with trilingual (English, Sinhala, Tamil) views, and offline-first <code>Dexie.js</code> batch sync; ML credit risk scoring and mobile extensions in roadmap.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">Vite</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Express</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">Dexie.js</span>
+                    </div>
+                    <div class="project-links">
+                        <span class="link-btn" style="cursor: default;">
+                            <i class="fa-solid fa-lock"></i> Private Repo (Walkthrough on Request)
+                        </span>
+                        <a href={`${baseUrl}projects/aegisflow`} class="link-btn">
+                            Case Study <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: DriveLens -->
+            <div class="project-card" data-project-cat="mobile">
+                <div class="project-image-wrapper">
+                    <div class="project-graphic iot-graphic">
+                        <div class="window-bar">
+                            <span class="dot-btn"></span><span class="dot-btn"></span><span class="dot-btn"></span>
+                            <span class="window-title">DriveLens v3.12.1 (Build 38)</span>
+                        </div>
+                        <div class="graphic-content iot-content">
+                            <div class="sensor-chip">
+                                <i class="fa-brands fa-android" style="color: var(--primary);"></i>
+                                <span>Kotlin + Jetpack Compose</span>
+                            </div>
+                            <div class="sensor-values">
+                                <div class="s-val"><span>Security</span><b>AES-256-GCM + PKCE</b></div>
+                                <div class="s-val"><span>Architecture</span><b>Zero-Backend · 93 Tests</b></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href={`${baseUrl}projects/drivelens`} class="btn btn-sm btn-primary">
+                            <i class="fa-solid fa-file-lines"></i> View Case Study
+                        </a>
+                        <a href="https://github.com/Ravindulakshan2393/DriveLens-releases" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" style="margin-left: 8px;">
+                            <i class="fa-brands fa-github"></i> Releases
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type"><i class="fa-brands fa-android" style="color: var(--primary); margin-right: 4px;"></i> v3.12.1 Released (GitHub) · v4.0 Encryption Vault in Roadmap</span>
+                    <h3 class="project-title">DriveLens - Unified Google Drive &amp; Local Media Gallery</h3>
+                    <p class="project-desc">
+                        Zero-backend Android media gallery unifying Google Drive (<code>drive.file</code> + Google Picker) with local and SD card storage. Engineered with Android Keystore AES-256-GCM TokenVault, PBKDF2-HMAC-SHA256 lock, WorkManager backup queues, Media3 Transformer video transcoding, and a SHA-256 verified GitHub Releases updater backed by 93 JVM tests.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Kotlin</span>
+                        <span class="tag">Jetpack Compose</span>
+                        <span class="tag">Material 3</span>
+                        <span class="tag">MVVM</span>
+                        <span class="tag">Coroutines &amp; Flow</span>
+                        <span class="tag">Media3 Transformer</span>
+                        <span class="tag">WorkManager</span>
+                        <span class="tag">OAuth 2.0 + PKCE</span>
+                        <span class="tag">AES-256-GCM</span>
+                        <span class="tag">JUnit</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Ravindulakshan2393/DriveLens-releases" target="_blank" rel="noopener noreferrer" class="link-btn">
+                            <i class="fa-brands fa-github"></i> Releases
+                        </a>
+                        <a href="https://ravindulakshan2393.github.io/DriveLens-releases/" target="_blank" rel="noopener noreferrer" class="link-btn">
+                            <i class="fa-solid fa-download"></i> Live Site
+                        </a>
+                        <a href={`${baseUrl}projects/drivelens`} class="link-btn">
+                            Case Study <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: SwiftDrop -->
+            <div class="project-card" data-project-cat="web">
+                <div class="project-image-wrapper">
+                    <div class="project-graphic iot-graphic">
+                        <div class="window-bar">
+                            <span class="dot-btn"></span><span class="dot-btn"></span><span class="dot-btn"></span>
+                            <span class="window-title">SwiftDrop: Identity & Admin Control Plane</span>
+                        </div>
+                        <div class="graphic-content iot-content">
+                            <div class="sensor-chip">
+                                <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i>
+                                <span>Spring Boot + OAuth 2.0 / JWT</span>
+                            </div>
+                            <div class="sensor-values">
+                                <div class="s-val"><span>Tests &amp; Coverage</span><b>32 Tests · 93.8% Sec</b></div>
+                                <div class="s-val"><span>Architecture</span><b>Core API + RabbitMQ</b></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href={`${baseUrl}projects/swiftdrop`} class="btn btn-sm btn-primary">
+                            <i class="fa-solid fa-file-lines"></i> View Case Study
+                        </a>
+                        <a href="https://github.com/snimashi20/swiftdrop.git" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" style="margin-left: 8px;">
+                            <i class="fa-brands fa-github"></i> Repository
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type"><i class="fa-solid fa-shield-halved" style="color: var(--primary); margin-right: 4px;"></i> Full-Stack Software Engineer · Identity, Security &amp; Admin Governance</span>
+                    <h3 class="project-title">SwiftDrop - Enterprise Logistics &amp; Parcel Delivery Platform</h3>
+                    <p class="project-desc">
+                        Engineered the authentication, RBAC security layer, and centralized Admin Governance Portal for a multi-service logistics platform. Implemented end-to-end Google OAuth 2.0 with stateless JWT issuance, unified KYC partner approval workflows with authenticated blob document previews, IDOR-protected OpenPDF delivery receipts, and PII data masking - backed by 32 automated tests (90.2% auth and 93.8% security JaCoCo coverage).
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Spring Boot</span>
+                        <span class="tag">Spring Security</span>
+                        <span class="tag">OAuth 2.0</span>
+                        <span class="tag">JWT</span>
+                        <span class="tag">React</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">RabbitMQ</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Kubernetes</span>
+                        <span class="tag">OpenPDF</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/snimashi20/swiftdrop.git" target="_blank" rel="noopener noreferrer" class="link-btn">
+                            <i class="fa-brands fa-github"></i> Repository
+                        </a>
+                        <a href="https://swiftdropto.homes/" target="_blank" rel="noopener noreferrer" class="link-btn">
+                            <i class="fa-solid fa-globe"></i> Live Site
+                        </a>
+                        <a href={`${baseUrl}projects/swiftdrop`} class="link-btn">
+                            Case Study <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: ConTrack -->
             <div class="project-card" data-project-cat="web">
                 <div class="project-image-wrapper">
                     <div class="project-graphic iot-graphic">

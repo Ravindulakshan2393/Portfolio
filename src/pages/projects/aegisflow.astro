@@ -1,0 +1,752 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const project = {
+  title: "AegisFlow - Smart Multi-Tenant FMCG Micro-Distribution & Credit Recovery Management System",
+  status: "In Progress / Active Development",
+  module: "IS3920 - Individual Project on Business Solutions (University of Moratuwa)",
+  department: "Department of Interdisciplinary Studies, Faculty of Information Technology, University of Moratuwa",
+  supervisor: "Dr. Leelanga Seneviratne (Head of Department, Department of Interdisciplinary Studies, Faculty of Information Technology - University of Moratuwa)",
+  mentor: "Mr. Lahiru Chandrathilake (Manager - Engineering Operations, Engineering Operations Department, VitalHub Innovations Lab)",
+  image: `${baseUrl}assets/projects/aegisflow-banner.png`,
+  techStack: [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "Dexie.js"
+  ],
+  metrics: [
+    { label: "Project Status", value: "In Progress" },
+    { label: "Tenant Isolation", value: "PostgreSQL RLS" },
+    { label: "Default Cold-Start Cap", value: "25,000 LKR (Admin Configurable)" },
+    { label: "Offline Engine", value: "Dexie.js Batch Sync" }
+  ]
+};
+---
+
+<BaseLayout 
+  title={`${project.title} | Case Study`}
+  description="Engineering case study for AegisFlow - Smart Multi-Tenant FMCG Micro-Distribution & Credit Recovery Management System (IS3920 Individual Project, University of Moratuwa)."
+  isHome={false}
+>
+  <section class="section aegisflow-container" style="padding-top: 125px; padding-bottom: 4rem; min-height: 85vh;">
+    <div class="container" style="max-width: 1140px;">
+      
+      <!-- Top Back Navigation -->
+      <div style="margin-bottom: 1.8rem;">
+        <a href={`${baseUrl}#projects`} class="link-btn" style="display: inline-flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-arrow-left"></i> Back to Projects
+        </a>
+      </div>
+
+      <!-- Hero Header Banner Card -->
+      <div class="hero-banner-card">
+        <div class="banner-image-wrapper">
+          <img 
+            src={project.image} 
+            alt="AegisFlow - Smart Multi-Tenant FMCG Micro-Distribution & Credit Recovery Management System" 
+            class="banner-image"
+          />
+        </div>
+        
+        <div class="banner-content">
+          <div class="badge-row">
+            <span class="pill-badge pill-gold">
+              <i class="fa-solid fa-spinner"></i> {project.status}
+            </span>
+            <span class="pill-badge pill-sky">
+              <i class="fa-solid fa-graduation-cap"></i> IS3920 Individual Project (UoM)
+            </span>
+            <span class="pill-badge pill-emerald">
+              <i class="fa-solid fa-database"></i> PostgreSQL RLS + Offline-First Sync
+            </span>
+          </div>
+          
+          <h1 class="banner-title">
+            AegisFlow - <span class="text-gradient">Smart Multi-Tenant FMCG</span> Micro-Distribution &amp; Credit Recovery System
+          </h1>
+          <p class="banner-desc">
+            An ongoing individual software engineering project for IS3920 at the Department of Interdisciplinary Studies, Faculty of Information Technology, University of Moratuwa. Engineered to formalize FMCG micro-distribution, FEFO inventory control, cold-start retailer credit governance, and resilient offline field operations across multi-tenant distributor networks.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Core Architecture Metrics Grid -->
+      <div class="metrics-grid">
+        {project.metrics.map(m => (
+          <div class="metric-card">
+            <div class="metric-value">{m.value}</div>
+            <div class="metric-label">{m.label}</div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Main Content & Sidebar Layout -->
+      <div class="detail-layout">
+        
+        <!-- Main Case Study Content -->
+        <div class="detail-main">
+          
+          <!-- 1. Multi-Tenant Isolation & Security Architecture -->
+          <article class="terminal-card content-card">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">PostgreSQL Row-Level Security &amp; RBAC</span>
+            </div>
+            <div class="terminal-body" style="line-height: 1.8;">
+              <h2 class="section-heading">
+                <i class="fa-solid fa-layer-group" style="color: var(--primary); margin-right: 8px;"></i>
+                1. Database-Level Multi-Tenant Isolation &amp; Access Control
+              </h2>
+              <p style="color: var(--text-muted); margin-bottom: 1.4rem;">
+                Rather than relying solely on application-layer query filters, AegisFlow enforces tenant isolation directly inside <strong>PostgreSQL</strong> so cross-tenant reads or writes are blocked at the database boundary:
+              </p>
+
+              <div class="architecture-grid">
+                <div class="arch-card">
+                  <div class="arch-badge">TENANT BOUNDARY</div>
+                  <h4>PostgreSQL Row-Level Security</h4>
+                  <p>Transaction-scoped tenant context via <code>SET LOCAL app.current_tenant</code> isolates distributor ledgers, stock batches, and retailer records natively at the database layer.</p>
+                </div>
+
+                <div class="arch-card">
+                  <div class="arch-badge">RBAC MATRIX</div>
+                  <h4>Role-Based Operations</h4>
+                  <p>Strict operational boundaries across <code>DISTRIBUTOR_ADMIN</code>, <code>SALES_REP</code>, and <code>RETAILER</code> personas covering credit approvals, field order capture, and settlement visibility.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Cold-Start Credit Governance & FEFO Inventory -->
+          <article class="terminal-card content-card">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">Credit Recovery Governance &amp; FEFO Stock Engine</span>
+            </div>
+            <div class="terminal-body" style="line-height: 1.8;">
+              <h2 class="section-heading">
+                <i class="fa-solid fa-scale-balanced" style="color: var(--secondary); margin-right: 8px;"></i>
+                2. Credit Risk Controls, FEFO Allocation &amp; Trilingual UX
+              </h2>
+
+              <div class="modules-stack">
+                <div class="module-item">
+                  <div class="module-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                  <div>
+                    <h4>Cold-Start Retailer Credit Governance</h4>
+                    <p>Enforces a default <code>&lt;= 25,000 LKR</code> exposure cap for new retailers with fewer than <code>5</code> completed settlement cycles (customizable by <code>DISTRIBUTOR_ADMIN</code> users), alongside distributor credit freeze/unfreeze controls and immutable ledger settlement tracking.</p>
+                  </div>
+                </div>
+
+                <div class="module-item">
+                  <div class="module-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                  <div>
+                    <h4>FEFO Batch Stock Allocation &amp; Expiry Tracking</h4>
+                    <p>Implements First-Expired, First-Out (FEFO) batch deduction with expiry urgency indicators to minimize FMCG spoilage across fast-moving distributor warehouses.</p>
+                  </div>
+                </div>
+
+                <div class="module-item">
+                  <div class="module-icon"><i class="fa-solid fa-language"></i></div>
+                  <div>
+                    <h4>Trilingual Catalog &amp; Receipt Views</h4>
+                    <p>Supports seamless switching across <strong>English</strong>, <strong>Sinhala</strong>, and <strong>Tamil</strong> product catalogs and digital settlement receipts for inclusive field adoption.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Offline-First Synchronization & Development Roadmap -->
+          <article class="terminal-card content-card" style="border-color: rgba(56, 189, 248, 0.4);">
+            <div class="terminal-header" style="background: rgba(56, 189, 248, 0.1);">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title" style="color: var(--primary);">Offline-First Sync &amp; Idempotent Replay</span>
+            </div>
+            <div class="terminal-body" style="line-height: 1.8;">
+              <h2 class="section-heading" style="color: var(--primary);">
+                <i class="fa-solid fa-rotate" style="margin-right: 8px;"></i>
+                3. Offline-First Queueing &amp; Batch Synchronization
+              </h2>
+
+              <div class="contributions-list">
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>Offline-First Order Queueing with Dexie.js</h4>
+                    <p>Persists field orders and collection updates locally in IndexedDB via <code>Dexie.js</code> so sales representatives can operate reliably in low-connectivity retail routes.</p>
+                  </div>
+                </div>
+
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>Idempotent Batch Synchronization</h4>
+                    <p>Replays queued offline mutations safely upon reconnection through <code>POST /api/v1/sync/batch</code> with idempotent request keys to prevent duplicate orders or double ledger debits.</p>
+                  </div>
+                </div>
+
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>Reconnection State &amp; Ledger Consistency</h4>
+                    <p>Reconciles local IndexedDB queue statuses against server acknowledgments inside PostgreSQL RLS transactions, preserving tenant isolation and cold-start credit checks during batch replay.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Right Sidebar Info Cards -->
+        <aside class="detail-sidebar">
+          
+          <!-- Academic Supervision & Mentorship Card -->
+          <div class="sidebar-box client-supervision-card">
+            <div class="sidebar-header-badge">
+              <span class="badge-icon">🎓</span>
+              <h3>Academic Context &amp; Mentorship</h3>
+            </div>
+            <div class="supervision-info">
+              <div class="sup-row">
+                <span class="sup-label">Project Status:</span>
+                <strong class="sup-val">{project.status}</strong>
+              </div>
+              <div class="sup-row">
+                <span class="sup-label">Academic Module:</span>
+                <strong class="sup-val">{project.module}</strong>
+              </div>
+              <div class="sup-row">
+                <span class="sup-label">Department:</span>
+                <strong class="sup-val">{project.department}</strong>
+              </div>
+              <div class="sup-row">
+                <span class="sup-label">Academic Supervisor:</span>
+                <strong class="sup-val">{project.supervisor}</strong>
+              </div>
+              <div class="sup-row">
+                <span class="sup-label">IT Industry Mentor:</span>
+                <strong class="sup-val">{project.mentor}</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech Stack Card -->
+          <div class="sidebar-box">
+            <h3 class="sidebar-title">Technology Stack</h3>
+            <div class="stack-tags-list">
+              {project.techStack.map(tech => (
+                <span class="tech-pill">{tech}</span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Current Focus & Roadmap Card -->
+          <div class="sidebar-box">
+            <h3 class="sidebar-title">Current Focus &amp; Roadmap</h3>
+            <p style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.85rem;">
+              <strong>Active Milestone:</strong> Hardening cross-tenant RLS verification, ledger reconciliation edge cases, and offline sync conflict recovery ahead of IS3920 evaluation.
+            </p>
+            <p style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; margin: 0;">
+              <strong>Upcoming Roadmap:</strong> ML-assisted credit risk scoring and mobile field extensions.
+            </p>
+          </div>
+
+          <!-- Private Repository Notice Card -->
+          <div class="sidebar-box">
+            <h3 class="sidebar-title">Source Code &amp; Walkthrough</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+              The AegisFlow source repository is <strong>Private</strong> during active IS3920 development and academic evaluation. An architecture walkthrough and live demo are available upon request.
+            </p>
+            <a 
+              href={`${baseUrl}#contact`}
+              class="btn btn-primary"
+              style="width: 100%; justify-content: center; font-size: 0.9rem;"
+            >
+              <i class="fa-solid fa-lock"></i> Request Architecture Walkthrough
+            </a>
+          </div>
+
+        </aside>
+
+      </div>
+
+      <!-- Bottom Action CTA -->
+      <div class="github-cta-box" style="margin-top: 3.5rem;">
+        <div class="cta-info">
+          <i class="fa-solid fa-layer-group cta-icon" style="color: var(--primary);"></i>
+          <div>
+            <h4>Interested in Multi-Tenant Architecture &amp; Offline-First Systems?</h4>
+            <p>Explore other software engineering case studies or get in touch for an AegisFlow architecture walkthrough.</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href={`${baseUrl}#projects`} class="btn btn-primary">
+            <i class="fa-solid fa-folder-open"></i> View All Projects
+          </a>
+          <a href={`${baseUrl}#contact`} class="btn btn-secondary">
+            <i class="fa-solid fa-envelope"></i> Contact Sadeepa
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero Banner */
+  .hero-banner-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    margin-bottom: 2.5rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .banner-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .banner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transform: scale(1.32);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hero-banner-card:hover .banner-image {
+    transform: scale(1.36);
+  }
+
+  .banner-content {
+    position: relative;
+    padding: 2rem 2.5rem;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1.2rem;
+  }
+
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+  }
+
+  .pill-sky {
+    background: rgba(56, 189, 248, 0.15);
+    color: #bae6fd;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+  }
+
+  .pill-emerald {
+    background: rgba(62, 207, 142, 0.15);
+    color: #a7f3d0;
+    border: 1px solid rgba(62, 207, 142, 0.4);
+  }
+
+  .pill-gold {
+    background: rgba(251, 191, 36, 0.15);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+  }
+
+  .banner-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--text-main);
+    margin-bottom: 0.8rem;
+  }
+
+  .banner-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 860px;
+    line-height: 1.6;
+  }
+
+  /* Metrics Grid */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .metric-card {
+    padding: 1.4rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    backdrop-filter: var(--glass-backdrop);
+    text-align: center;
+    transition: transform var(--transition-normal), border-color var(--transition-normal);
+  }
+
+  .metric-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-glow);
+  }
+
+  .metric-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+
+  .metric-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+
+  /* Layout */
+  .detail-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .detail-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .content-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+  }
+
+  .section-heading {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Architecture Grid */
+  .architecture-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .arch-card {
+    padding: 1.2rem;
+    border-radius: var(--radius-sm);
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border-color);
+  }
+
+  .arch-badge {
+    font-size: 0.68rem;
+    font-family: var(--font-code);
+    font-weight: 700;
+    color: var(--secondary);
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+
+  .arch-card h4 {
+    font-size: 0.92rem;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+
+  .arch-card p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Modules Stack */
+  .modules-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .module-item {
+    display: flex;
+    gap: 14px;
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border-color);
+  }
+
+  .module-icon {
+    font-size: 1.2rem;
+    color: var(--accent-gold);
+    padding-top: 2px;
+  }
+
+  .module-item h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+
+  .module-item p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Contributions List */
+  .contributions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 0.5rem;
+  }
+
+  .contribution-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .contrib-bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    margin-top: 8px;
+    flex-shrink: 0;
+    box-shadow: 0 0 10px var(--primary);
+  }
+
+  .contribution-item h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+
+  .contribution-item p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Sidebar */
+  .detail-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .sidebar-box {
+    padding: 1.4rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    backdrop-filter: var(--glass-backdrop);
+  }
+
+  .sidebar-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .client-supervision-card {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(15, 23, 42, 0.85) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.1);
+  }
+
+  .sidebar-header-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.8rem;
+  }
+
+  .badge-icon {
+    font-size: 1.2rem;
+  }
+
+  .sidebar-header-badge h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #bae6fd;
+  }
+
+  :global(body.light-theme) .sidebar-header-badge h3 {
+    color: #0369a1;
+  }
+
+  :global(body.light-theme) .module-item {
+    background: var(--bg-card);
+  }
+
+  .supervision-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.82rem;
+  }
+
+  .sup-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sup-label {
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--font-code);
+  }
+
+  .sup-val {
+    color: var(--text-main);
+  }
+
+  .stack-tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tech-pill {
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-family: var(--font-code);
+    color: var(--primary);
+  }
+
+  .highlights-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .highlight-bullet-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  code {
+    font-family: var(--font-code);
+    font-size: 0.82em;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--primary);
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 992px) {
+    .metrics-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .detail-layout {
+      grid-template-columns: 1fr;
+    }
+    .banner-title {
+      font-size: 1.7rem;
+    }
+    .architecture-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .banner-image-wrapper {
+      height: 170px;
+    }
+    .banner-image {
+      transform: scale(1.25);
+    }
+    .hero-banner-card:hover .banner-image {
+      transform: scale(1.28);
+    }
+    .banner-content {
+      padding: 1.25rem 1rem;
+    }
+    .banner-title {
+      font-size: 1.4rem;
+    }
+    .metrics-grid {
+      grid-template-columns: 1fr;
+    }
+    .terminal-body {
+      padding: 1.2rem 1rem !important;
+    }
+    .sidebar-box {
+      padding: 1.2rem 1rem;
+    }
+  }
+</style>

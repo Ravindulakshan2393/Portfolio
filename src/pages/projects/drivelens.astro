@@ -1,0 +1,837 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const project = {
+  title: "DriveLens - Unified Google Drive & Local Media Gallery",
+  statusBadge: "v3.12.1 Released (GitHub) · v4.0 Encryption Vault in Roadmap",
+  liveUrl: "https://ravindulakshan2393.github.io/DriveLens-releases/",
+  releasesRepo: "https://github.com/Ravindulakshan2393/DriveLens-releases",
+  image: `${baseUrl}images/drivelens-hero.jpeg`,
+  techStack: [
+    "Kotlin",
+    "Jetpack Compose",
+    "Material 3",
+    "MVVM",
+    "Coroutines & Flow",
+    "Media3 Transformer",
+    "WorkManager",
+    "OAuth 2.0 + PKCE",
+    "AES-256-GCM",
+    "JUnit",
+    "SAF DocumentFile",
+    "PdfRenderer",
+    "OkHttp"
+  ],
+  metrics: [
+    { label: "Iterative Releases", value: "v3.12.1 (Build 38)" },
+    { label: "Across 13 Unit Test Suites", value: "93 JVM Tests" },
+    { label: "100% Client-Side Serverless Architecture", value: "Zero Backend" },
+    { label: "drive.file + Native Google Picker (No CASA Overhead)", value: "Path A OAuth" }
+  ],
+  keyHighlights: [
+    "Unified date-grouped gallery, folders, albums, and 30-day Trash across Google Drive, internal storage, and removable SD cards.",
+    "Zero-server TokenVault backed by Android Keystore AES-256-GCM and PBKDF2-HMAC-SHA256 (600,000 iterations) lock.",
+    "WorkManager foreground upload/backup queues with hardware Media3 Transformer video transcoding and PdfRenderer compression.",
+    "Supply-chain verified in-app GitHub Releases updater checking package ID, versionCode, signing certificate, and SHA-256 digest."
+  ]
+};
+---
+
+<BaseLayout 
+  title={`${project.title} | Case Study`}
+  description="Engineering case study for DriveLens - Unified Google Drive & Local Media Gallery for Android built with Kotlin, Jetpack Compose, WorkManager, Media3 Transformer, OAuth 2.0 + PKCE, and Android Keystore AES-256-GCM."
+  isHome={false}
+>
+  <section class="section drivelens-container" style="padding-top: 125px; padding-bottom: 4rem; min-height: 85vh;">
+    <div class="container" style="max-width: 1140px;">
+      
+      <!-- Top Back Navigation -->
+      <div style="margin-bottom: 1.8rem;">
+        <a href={`${baseUrl}#projects`} class="link-btn" style="display: inline-flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-arrow-left"></i> Back to Projects
+        </a>
+      </div>
+
+      <!-- Hero Header Banner Card -->
+      <div class="hero-banner-card">
+        <div class="banner-image-wrapper">
+          <img 
+            src={project.image} 
+            alt="DriveLens - Version 3.12.1 (38) Unified Google Drive & Local Media Gallery" 
+            class="banner-image"
+          />
+          <div class="banner-overlay"></div>
+        </div>
+        
+        <div class="banner-content">
+          <div class="badge-row">
+            <span class="pill-badge pill-sky">
+              <i class="fa-brands fa-android"></i> {project.statusBadge}
+            </span>
+            <span class="pill-badge pill-emerald">
+              <i class="fa-solid fa-shield-halved"></i> Zero-Backend Client-Side Security
+            </span>
+            <span class="pill-badge pill-gold">
+              <i class="fa-solid fa-vial-circle-check"></i> 93 JVM Tests · 13 Suites
+            </span>
+          </div>
+          
+          <h1 class="banner-title">
+            DriveLens - <span class="text-gradient">Unified Google Drive</span> &amp; Local Media Gallery
+          </h1>
+          <p class="banner-desc">
+            A 100% client-side Android media management application built with Kotlin and Jetpack Compose that unifies Google Drive media and device/SD card storage into a single privacy-first gallery with encrypted multi-account storage, hardware media compression, and supply-chain verified updates.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Core Engineering Metrics Grid -->
+      <div class="metrics-grid">
+        {project.metrics.map(m => (
+          <div class="metric-card">
+            <div class="metric-value">{m.value}</div>
+            <div class="metric-label">{m.label}</div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Main Content & Sidebar Layout -->
+      <div class="detail-layout">
+        
+        <!-- Main Case Study Content -->
+        <div class="detail-main">
+          
+          <!-- 1. Unified Hybrid Media Pipeline -->
+          <article class="terminal-card content-card">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">Unified Hybrid Media Pipeline</span>
+            </div>
+            <div class="terminal-body" style="line-height: 1.8;">
+              <h2 class="section-heading">
+                <i class="fa-solid fa-photo-film" style="color: var(--primary); margin-right: 8px;"></i>
+                1. Unified Hybrid Media Pipeline
+              </h2>
+              <p style="color: var(--text-muted); margin-bottom: 1.4rem;">
+                DriveLens bridges cloud and physical media sources into a cohesive Material 3 experience without relying on any intermediary server. Using scoped <strong>Path A OAuth (<code>drive.file</code>)</strong> paired with the native <strong>Google Picker</strong>, users retain strict least-privilege access without CASA verification overhead while browsing cloud and local assets side by side.
+              </p>
+
+              <div class="architecture-grid">
+                <div class="arch-card">
+                  <div class="arch-badge">CLOUD LAYER</div>
+                  <h4>Google Drive &amp; Native Picker</h4>
+                  <p>Scoped <code>drive.file</code> OAuth 2.0 + PKCE integration with native Google Picker selection, keeping cloud permissions minimal and auditable.</p>
+                </div>
+
+                <div class="arch-card">
+                  <div class="arch-badge">LOCAL &amp; SD CARD</div>
+                  <h4>SAF <code>DocumentFile</code> &amp; <code>StorageClassifier</code></h4>
+                  <p>Decodes internal and removable SD card storage volumes cleanly via Storage Access Framework and custom volume classification.</p>
+                </div>
+
+                <div class="arch-card">
+                  <div class="arch-badge">UNIFIED UI</div>
+                  <h4>Date-Grouped Gallery &amp; Albums</h4>
+                  <p>Aggregates local and cloud media into unified date-grouped timelines, nested folder browsers, and curated album views.</p>
+                </div>
+
+                <div class="arch-card">
+                  <div class="arch-badge">RECOVERY</div>
+                  <h4>Unified 30-Day Trash</h4>
+                  <p>Consistent soft-delete lifecycle across cloud and local sources with 30-day retention and one-tap restore semantics.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Zero-Server Security & Multi-Account Vault -->
+          <article class="terminal-card content-card">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">Zero-Server Security &amp; Multi-Account TokenVault</span>
+            </div>
+            <div class="terminal-body" style="line-height: 1.8;">
+              <h2 class="section-heading">
+                <i class="fa-solid fa-shield-halved" style="color: var(--secondary); margin-right: 8px;"></i>
+                2. Zero-Server Security &amp; Multi-Account Vault
+              </h2>
+              <p style="color: var(--text-muted); margin-bottom: 1.4rem;">
+                Designed around a strict zero-backend trust model where credentials, session tokens, and private directories never touch third-party servers:
+              </p>
+
+              <div class="modules-stack">
+                <div class="module-item">
+                  <div class="module-icon"><i class="fa-solid fa-key"></i></div>
+                  <div>
+                    <h4>Android Keystore AES-256-GCM <code>TokenVault</code></h4>
+                    <p>Stores multi-account OAuth refresh/access tokens encrypted at rest via Android Keystore hardware-backed AES-256-GCM keys inside <code>noBackupFilesDir</code>, preventing unencrypted cloud backup leakage.</p>
+                  </div>
+                </div>
+
+                <div class="module-item">
+                  <div class="module-icon"><i class="fa-solid fa-lock"></i></div>
+                  <div>
+                    <h4>PBKDF2-HMAC-SHA256 App-Owned Lock</h4>
+                    <p>Hardened app-level authentication derived with 600,000 PBKDF2-HMAC-SHA256 iterations, two-step recovery flow, and strict per-account hidden folder isolation.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Background Execution & Hardware Media Compression -->
+          <article class="terminal-card content-card">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">WorkManager Queues &amp; Media3 Transformer</span>
+            </div>
+            <div class="terminal-body" style="line-height: 1.8;">
+              <h2 class="section-heading">
+                <i class="fa-solid fa-microchip" style="color: var(--accent-gold); margin-right: 8px;"></i>
+                3. Background Execution &amp; Hardware Media Compression
+              </h2>
+
+              <div class="contributions-list">
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>Persisted WorkManager Foreground Queues</h4>
+                    <p>Orchestrates resumable multi-file and folder uploads alongside scheduled 6-hour incremental auto-backups that survive app restarts and network transitions.</p>
+                  </div>
+                </div>
+
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>Hardware-Accelerated Media3 Transformer Transcoding</h4>
+                    <p>Compresses high-bitrate videos on-device prior to upload using a resilient <code>HEVC/H.265 → H.264/AVC → skip</code> codec fallback chain so device hardware quirks never block backups.</p>
+                  </div>
+                </div>
+
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>Native <code>PdfRenderer</code> Document Compression</h4>
+                    <p>Optimizes multi-page PDF documents locally via Android's native <code>PdfRenderer</code> pipeline to reduce Google Drive storage footprint without external dependencies.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Supply-Chain Verified Updater, Testing & Roadmap -->
+          <article class="terminal-card content-card" style="border-color: rgba(56, 189, 248, 0.4);">
+            <div class="terminal-header" style="background: rgba(56, 189, 248, 0.1);">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title" style="color: var(--primary);">Supply-Chain Updater, JVM Testing &amp; Roadmap</span>
+            </div>
+            <div class="terminal-body" style="line-height: 1.8;">
+              <h2 class="section-heading" style="color: var(--primary);">
+                <i class="fa-solid fa-circle-check" style="margin-right: 8px;"></i>
+                4. Supply-Chain Verified Updater &amp; Product Roadmap
+              </h2>
+
+              <div class="contributions-list">
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>Supply-Chain Verified In-App Updater</h4>
+                    <p>Custom GitHub Releases self-updater running on an isolated <code>OkHttp</code> client (eliminating any OAuth token leakage) that validates package name, monotonic <code>versionCode</code>, signing certificate match, and SHA-256 digest prior to invoking Android's package installer.</p>
+                  </div>
+                </div>
+
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>93 JVM Unit Tests Across 13 Suites</h4>
+                    <p>Verified core domain logic, vault cryptography, storage volume classification, backup scheduling, and updater verification rules across 13 automated JUnit suites.</p>
+                  </div>
+                </div>
+
+                <div class="contribution-item">
+                  <div class="contrib-bullet"></div>
+                  <div>
+                    <h4>Product Roadmap (v3.13 - v4.1)</h4>
+                    <p>Upcoming milestones include a modular Settings architecture redesign and a planned local AES-256-GCM encrypted media vault featuring decoy portal support for plausible deniability.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Right Sidebar Info Cards -->
+        <aside class="detail-sidebar">
+          
+          <!-- Engineering Scope Card -->
+          <div class="sidebar-box client-supervision-card">
+            <div class="sidebar-header-badge">
+              <span class="badge-icon">📱</span>
+              <h3>Engineering Scope</h3>
+            </div>
+            <div class="supervision-info">
+              <div class="sup-row">
+                <span class="sup-label">Platform &amp; Architecture:</span>
+                <strong class="sup-val">Native Android (Kotlin, Jetpack Compose, MVVM, Coroutines &amp; Flow)</strong>
+              </div>
+              <div class="sup-row">
+                <span class="sup-label">Security Model:</span>
+                <strong class="sup-val">Keystore AES-256-GCM TokenVault, PBKDF2-HMAC-SHA256 &amp; OAuth 2.0 + PKCE</strong>
+              </div>
+              <div class="sup-row">
+                <span class="sup-label">Media &amp; Background Engine:</span>
+                <strong class="sup-val">WorkManager Foreground Queues, Media3 Transformer &amp; SAF DocumentFile</strong>
+              </div>
+              <div class="sup-row">
+                <span class="sup-label">Distribution Model:</span>
+                <strong class="sup-val">SHA-256 Verified Signed APK Releases via GitHub</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech Stack Card -->
+          <div class="sidebar-box">
+            <h3 class="sidebar-title">Technology Stack</h3>
+            <div class="stack-tags-list">
+              {project.techStack.map(tech => (
+                <span class="tech-pill">{tech}</span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Key Highlights Card -->
+          <div class="sidebar-box">
+            <h3 class="sidebar-title">Key Engineering Highlights</h3>
+            <ul class="highlights-list">
+              {project.keyHighlights.map(item => (
+                <li class="highlight-bullet-item">
+                  <i class="fa-solid fa-circle-check" style="color: var(--primary); margin-top: 3px; flex-shrink: 0;"></i>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Releases & Download Portal CTA Card -->
+          <div class="sidebar-box">
+            <h3 class="sidebar-title">Releases &amp; Distribution</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+              The main source repository is private for IP and keystore protection. The public releases portal hosts signed APKs, SHA-256 checksums, and the privacy policy.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <a 
+                href={project.liveUrl} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                style="width: 100%; justify-content: center; font-size: 0.9rem;"
+              >
+                <i class="fa-solid fa-download"></i> Live Releases &amp; APK <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem; margin-left: 4px;"></i>
+              </a>
+              <a 
+                href={project.releasesRepo} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+                style="width: 100%; justify-content: center; font-size: 0.9rem;"
+              >
+                <i class="fa-brands fa-github"></i> GitHub Releases Repo <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem; margin-left: 4px;"></i>
+              </a>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+
+      <!-- Bottom Action CTA -->
+      <div class="github-cta-box" style="margin-top: 3.5rem;">
+        <div class="cta-info">
+          <i class="fa-brands fa-android cta-icon" style="color: var(--primary);"></i>
+          <div>
+            <h4>Interested in Android Architecture &amp; Privacy-First Engineering?</h4>
+            <p>Explore more software engineering case studies or reach out to discuss internship opportunities.</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href={`${baseUrl}#projects`} class="btn btn-primary">
+            <i class="fa-solid fa-folder-open"></i> View All Projects
+          </a>
+          <a href={`${baseUrl}#contact`} class="btn btn-secondary">
+            <i class="fa-solid fa-envelope"></i> Contact Sadeepa
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero Banner */
+  .hero-banner-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    margin-bottom: 2.5rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .banner-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 440px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .banner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center 15%;
+    padding: 1.5rem 1.5rem 155px;
+    box-sizing: border-box;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hero-banner-card:hover .banner-image {
+    transform: scale(1.03);
+  }
+
+  .banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(7, 10, 18, 0.98) 0%, rgba(7, 10, 18, 0.86) 36%, rgba(7, 10, 18, 0.12) 64%, transparent 100%);
+  }
+
+  .banner-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem 2.5rem;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1.2rem;
+  }
+
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+  }
+
+  .pill-sky {
+    background: rgba(56, 189, 248, 0.15);
+    color: #bae6fd;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+  }
+
+  .pill-emerald {
+    background: rgba(62, 207, 142, 0.15);
+    color: #a7f3d0;
+    border: 1px solid rgba(62, 207, 142, 0.4);
+  }
+
+  .pill-gold {
+    background: rgba(251, 191, 36, 0.15);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+  }
+
+  .banner-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #f8fafc;
+    margin-bottom: 0.8rem;
+  }
+
+  .banner-desc {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    max-width: 860px;
+    line-height: 1.6;
+  }
+
+  /* Metrics Grid */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .metric-card {
+    padding: 1.4rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    backdrop-filter: var(--glass-backdrop);
+    text-align: center;
+    transition: transform var(--transition-normal), border-color var(--transition-normal);
+  }
+
+  .metric-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-glow);
+  }
+
+  .metric-value {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+
+  .metric-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+
+  /* Layout */
+  .detail-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .detail-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .content-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+  }
+
+  .section-heading {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Architecture Grid */
+  .architecture-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .arch-card {
+    padding: 1.2rem;
+    border-radius: var(--radius-sm);
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border-color);
+  }
+
+  .arch-badge {
+    font-size: 0.68rem;
+    font-family: var(--font-code);
+    font-weight: 700;
+    color: var(--secondary);
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+
+  .arch-card h4 {
+    font-size: 0.92rem;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+
+  .arch-card p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Modules Stack */
+  .modules-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .module-item {
+    display: flex;
+    gap: 14px;
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border-color);
+  }
+
+  .module-icon {
+    font-size: 1.2rem;
+    color: var(--accent-gold);
+    padding-top: 2px;
+  }
+
+  .module-item h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+
+  .module-item p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Contributions List */
+  .contributions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 0.5rem;
+  }
+
+  .contribution-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .contrib-bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    margin-top: 8px;
+    flex-shrink: 0;
+    box-shadow: 0 0 10px var(--primary);
+  }
+
+  .contribution-item h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+
+  .contribution-item p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Sidebar */
+  .detail-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .sidebar-box {
+    padding: 1.4rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    backdrop-filter: var(--glass-backdrop);
+  }
+
+  .sidebar-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .client-supervision-card {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(15, 23, 42, 0.85) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.1);
+  }
+
+  .sidebar-header-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.8rem;
+  }
+
+  .badge-icon {
+    font-size: 1.2rem;
+  }
+
+  .sidebar-header-badge h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #bae6fd;
+  }
+
+  :global(body.light-theme) .sidebar-header-badge h3 {
+    color: #0369a1;
+  }
+
+  :global(body.light-theme) .module-item {
+    background: var(--bg-card);
+  }
+
+  .supervision-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.82rem;
+  }
+
+  .sup-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sup-label {
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--font-code);
+  }
+
+  .sup-val {
+    color: var(--text-main);
+  }
+
+  .stack-tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tech-pill {
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-family: var(--font-code);
+    color: var(--primary);
+  }
+
+  .highlights-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .highlight-bullet-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  code {
+    font-family: var(--font-code);
+    font-size: 0.82em;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--primary);
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 992px) {
+    .metrics-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .detail-layout {
+      grid-template-columns: 1fr;
+    }
+    .banner-title {
+      font-size: 1.7rem;
+    }
+    .architecture-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .banner-image-wrapper {
+      height: 220px;
+    }
+    .banner-image {
+      padding: 0.75rem;
+      object-position: center;
+    }
+    .banner-overlay {
+      display: none;
+    }
+    .banner-content {
+      position: relative;
+      padding: 1.25rem 1rem;
+      background: var(--bg-card);
+    }
+    .banner-title {
+      font-size: 1.4rem;
+      color: var(--text-main);
+    }
+    .banner-desc {
+      color: var(--text-muted);
+    }
+    .metrics-grid {
+      grid-template-columns: 1fr;
+    }
+    .terminal-body {
+      padding: 1.2rem 1rem !important;
+    }
+    .sidebar-box {
+      padding: 1.2rem 1rem;
+    }
+  }
+</style>
